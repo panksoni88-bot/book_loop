@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # BookLoop
 
 **BookLoop** is a Django-based secondhand book marketplace and peer-to-peer book exchange platform. Readers can buy and sell pre-loved books, swap books with other members using a dual-confirmation workflow, discover titles with TF-IDF smart search, and track community sustainability impact.
@@ -102,3 +103,7 @@ MINOR_PROJECT/
 
 Crafted by **Tanisha Narnaware** & **Anshu Malviya**.
 
+=======
+# book_loop
+BookLoop is a web-based platform designed to make buying, selling, and exchanging books easier and more affordable. It connects book lovers and students, allowing them to discover books, list their own books, and exchange used books with other users.
+>>>>>>> b4c111761301eee47462437024bd5a8ca48bdf7c

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Sustainability | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="sustain-page">
+
+    <div class="books-heading">
+        <h1>Sustainability Impact</h1>
+        <p>Every book on BookLoop gets a second life. Here's the real impact so far.</p>
+    </div>
+
+    <div class="dash-grid">
+
+        <div class="dash-card dash-card--highlight">
+            <span class="dash-num">{{ stats.books_reused }}</span>
+            <span class="dash-label">Books Given a Second Life</span>
+        </div>
+
+        <div class="dash-card">
+            <span class="dash-num">{{ stats.total_reused }}</span>
+            <span class="dash-label">Total Books Reused</span>
+        </div>
+
+        <div class="dash-card">
+            <span class="dash-num">{{ stats.completed_purchases }}</span>
+            <span class="dash-label">Completed Purchases</span>
+        </div>
+
+        <div class="dash-card">
+            <span class="dash-num">{{ stats.completed_exchanges }}</span>
+            <span class="dash-label">Completed Exchanges</span>
+        </div>
+
+    </div>
+
+    <!-- Simple bar chart: purchases vs exchanges -->
+    <div class="sustain-chart-panel">
+        <h2>Reuse Activity</h2>
+        <div class="bar-chart">
+            <div class="bar-col">
+                <div class="bar-value">{{ stats.completed_purchases }}</div>
+                <div class="bar" style="height: {% widthratio stats.completed_purchases stats.chart_max 180 %}px"></div>
+                <div class="bar-label">Purchases</div>
+            </div>
+            <div class="bar-col">
+                <div class="bar-value">{{ stats.completed_exchanges }}</div>
+                <div class="bar bar--alt" style="height: {% widthratio stats.completed_exchanges stats.chart_max 180 %}px"></div>
+                <div class="bar-label">Exchanges</div>
+            </div>
+        </div>
+        <p class="chart-note">Bars scale to the larger value. Counts are completed transactions only.</p>
+    </div>
+
+    <!-- How it's calculated -->
+    <div class="sustain-explain">
+        <h2>How These Numbers Are Calculated</h2>
+        <ul>
+            <li><strong>Completed Purchases</strong> - orders that reached <em>Delivered</em> (or later). Each delivered order reuses 1 book.</li>
+            <li><strong>Completed Exchanges</strong> - exchange requests marked <em>Completed</em>, which only happens after BOTH users confirm. Each completed exchange reuses 2 books (the requested + offered book).</li>
+            <li><strong>Total Books Reused</strong> - (delivered orders × 1) + (completed exchanges × 2).</li>
+            <li><strong>Books Given a Second Life</strong> - unique books involved in any completed transaction, so nothing is counted twice.</li>
+        </ul>
+    </div>
+
+    <div class="sustain-message">
+        <h2>Why It Matters</h2>
+        <p>
+            Every year, millions of books end up in landfills while readers buy new copies they barely
+            finish. BookLoop keeps books circulating - a novel bought, sold, or swapped stays in love
+            instead of in a dump. Each completed purchase or exchange here means one less book produced,
+            shipped, and wasted. Small swaps, big change.
+            <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

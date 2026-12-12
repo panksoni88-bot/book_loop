@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}My Exchanges | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="books-page">
+
+    <div class="books-heading">
+        <h1>My Exchanges</h1>
+        <p>View all your sent and received exchange requests.</p>
+    </div>
+
+    <div class="book-grid">
+
+        {% for exchange in exchanges %}
+
+        <div class="book-card">
+
+            <div class="book-info">
+
+                <h3>Exchange #{{ exchange.id }}</h3>
+
+                <p>
+                    <strong>Requested Book:</strong>
+                    {{ exchange.requested_book.title }}
+                </p>
+
+                <p>
+                    <strong>Offered Book:</strong>
+                    {{ exchange.offered_book.title }}
+                </p>
+
+                <p>
+                    <strong>From:</strong>
+                    {{ exchange.requester.username }}
+                </p>
+
+                <p>
+                    <strong>To:</strong>
+                    {{ exchange.receiver.username }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span class="badge badge-{{ exchange.status|lower }}">{{ exchange.status }}</span>
+                </p>
+
+                <a href="{% url 'exchange_detail' exchange.id %}">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+            <p>You have no exchange requests yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

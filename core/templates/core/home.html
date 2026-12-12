@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | BookLoop{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <p class="hero-tagline">READ MORE. SPEND LESS.</p>
+
+        <h1>
+            Give Your Books <br>
+            A <span>Second Life.</span>
+        </h1>
+
+        <p class="hero-description">
+            Buy, sell and exchange second-hand books.
+            Find your next favourite read at an affordable price.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'book_list' %}" class="btn-primary">
+                Explore Books
+            </a>
+
+            <a href="{% url 'register' %}" class="btn-secondary">
+                Join BookLoop
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66"
+             alt="Books arranged on a bookshelf">
+    </div>
+</section>
+
+
+<!-- Features Section -->
+<section class="features-section">
+
+    <div class="section-heading">
+        <p>WHY BOOKLOOP?</p>
+        <h2>A Better Way to Share Books</h2>
+    </div>
+
+    <div class="features-container">
+
+        <div class="feature-card">
+            <h3>Buy Books</h3>
+            <p>
+                Discover affordable second-hand books
+                and enjoy reading without spending too much.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Sell Books</h3>
+            <p>
+                Sell your old books and give them
+                a new home.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Exchange Books</h3>
+            <p>
+                Exchange books with other readers
+                and discover something new.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Featured Books Section -->
+{% if featured_books %}
+<section class="featured-section">
+
+    <div class="section-heading">
+        <p>FRESH PICKS</p>
+        <h2>Popular Reads on BookLoop</h2>
+        <p>Handpicked favourites our community is reading right now.</p>
+    </div>
+
+    <div class="book-grid">
+
+        {% for book in featured_books %}
+        <div class="book-card">
+
+            {% if book.book_image %}
+                <img src="{{ book.book_image.url }}" alt="{{ book.title }}" loading="lazy">
+            {% else %}
+                <div class="no-image">No Image Available</div>
+            {% endif %}
+
+            <div class="book-info">
+                <h3>{{ book.title }}</h3>
+                <p>By {{ book.author }}</p>
+                <p>{{ book.category }}</p>
+                <h4>₹{{ book.price }}</h4>
+
+                <a href="{% url 'book_detail' book.id %}">
+                    View Details
+                </a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="featured-more">
+        <a href="{% url 'book_list' %}" class="btn-primary">
+            View All Books
+        </a>
+    </div>
+
+</section>
+{% endif %}
+
+
+<!-- About Section -->
+<section class="about-section">
+    <div>
+        <p class="section-label">OUR IDEA</p>
+
+        <h2>Every Book Deserves Another Reader.</h2>
+
+        <p>
+            BookLoop connects book lovers who want to
+            buy, sell or exchange pre-loved books.
+            Save money, reduce waste and keep stories moving.
+        </p>
+
+        <a href="{% url 'about' %}" class="btn-primary">
+            Know More
+        </a>
+    </div>
+</section>
+
+
+<!-- Final Section -->
+<section class="join-section">
+    <h2>Ready to Start Your Reading Journey?</h2>
+
+    <p>Join our community of book lovers today.</p>
+
+    <a href="{% url 'register' %}" class="btn-primary">
+        Get Started
+    </a>
+</section>
+
+{% endblock %}

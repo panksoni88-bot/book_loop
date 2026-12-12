@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Book | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="form-container">
+
+    <h1>Edit Your Book</h1>
+    <p>Update your book details below.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a href="{% url 'my_books' %}">Back to My Books</a>
+
+</section>
+
+{% endblock %}

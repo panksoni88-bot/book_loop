@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if editing %}Edit{% else %}Write{% endif %} Review | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="form-container">
+
+    <h1>{% if editing %}Edit Your Review{% else %}Write a Review{% endif %}</h1>
+    <p>Reviewing: <strong>{{ book.title }}</strong> by {{ book.author }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            {% if editing %}Save Changes{% else %}Submit Review{% endif %}
+        </button>
+    </form>
+
+    <a href="{% url 'book_detail' book.id %}">Back to Book</a>
+
+</section>
+
+{% endblock %}

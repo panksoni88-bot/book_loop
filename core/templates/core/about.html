@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="about-page">
+
+    <div class="about-heading">
+        <p class="section-label">ABOUT BOOKLOOP</p>
+        <h1>Stories Deserve <span>Second Chances.</span></h1>
+
+        <p>
+            BookLoop is a platform where book lovers
+            can buy, sell and exchange second-hand books.
+        </p>
+    </div>
+
+    <div class="about-content">
+        <h2>Our Mission</h2>
+
+        <p>
+            Our mission is to make reading affordable
+            and accessible for everyone. We want to
+            encourage people to reuse books instead
+            of keeping them unused.
+        </p>
+
+        <h2>What We Offer</h2>
+
+        <ul>
+            <li>Buy books at affordable prices.</li>
+            <li>Sell your old and unused books.</li>
+            <li>Exchange books with other readers.</li>
+            <li>Connect with a community of book lovers.</li>
+        </ul>
+
+        <h2>Our Vision</h2>
+
+        <p>
+            We aim to build a community where every
+            book gets a new reader and every reader
+            gets a chance to discover new stories.
+        </p>
+    </div>
+
+    <!-- Meet the Team -->
+    <div class="team-section">
+
+        <div class="section-heading">
+            <p class="section-label">MEET THE TEAM</p>
+            <h2>The Minds Behind BookLoop</h2>
+            <p>Two students, one idea - a community where every book finds its next reader.</p>
+        </div>
+
+        <div class="team-grid">
+
+            <div class="team-card">
+                <div class="member-photo member-photo-1">
+                    <span class="member-initials">TN</span>
+                    <img src="{% static 'team/tanish.jpg' %}"
+                         alt="Tanisha Narnaware"
+                         onerror="this.remove()">
+                </div>
+                <h3>Tanisha Narnaware</h3>
+                <p class="member-role">Co-creator</p>
+                <p class="member-bio">
+                    Passionate about building web platforms
+                    that bring people together through stories.
+                </p>
+            </div>
+
+            <div class="team-card">
+                <div class="member-photo member-photo-2">
+                    <span class="member-initials">AM</span>
+                    <img src="{% static 'team/anshu.jpg' %}"
+                         alt="Anshu Malviya"
+                         onerror="this.remove()">
+                </div>
+                <h3>Anshu Malviya</h3>
+                <p class="member-role">Co-creator</p>
+                <p class="member-bio">
+                    Loves designing simple, useful experiences
+                    and giving old books a new life.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

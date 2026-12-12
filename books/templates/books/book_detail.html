@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ book.title }} | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="book-detail">
+
+    <div class="book-detail-image">
+        {% if book.book_image %}
+            <img src="{{ book.book_image.url }}" alt="{{ book.title }}">
+        {% else %}
+            <div class="no-image">No Image Available</div>
+        {% endif %}
+    </div>
+
+    <div class="book-detail-info">
+
+        <h1>{{ book.title }}</h1>
+        <p><strong>Author:</strong> {{ book.author }}</p>
+        <p><strong>Category:</strong> {{ book.category }}</p>
+        <p><strong>Condition:</strong> <span class="badge">{{ book.condition }}</span></p>
+        <p><strong>Price:</strong> ₹{{ book.price }}</p>
+        <p><strong>Location:</strong> {{ book.location }}</p>
+        <p><strong>Seller:</strong> {{ book.seller.username }}</p>
+
+        <h3>Book Description</h3>
+        <p>{{ book.description }}</p>
+
+        {% if user.is_authenticated and user != book.seller %}
+            <form method="post" action="{% url 'toggle_wishlist' book.id %}"
+                  class="wishlist-detail-form">
+                {% csrf_token %}
+                <button type="submit" class="btn-outline btn-icon">
+                    {% if in_wishlist %}
+                        <svg class="inline-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        <span>Remove from Wishlist</span>
+                    {% else %}
+                        <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        <span>Add to Wishlist</span>
+                    {% endif %}
+                </button>
+            </form>
+        {% endif %}
+
+        {% if book.is_available %}
+            {% if user.is_authenticated %}
+                {% if user != book.seller %}
+                    <a href="{% url 'checkout' book.id %}" class="btn-primary">
+                        Buy This Book
+                    </a>
+                    <a href="{% url 'send_request' book.id %}" class="btn-outline">
+                        Request Exchange
+                    </a>
+                    <a href="{% url 'chat' book.seller.id %}" class="btn-outline">
+                        Message Seller
+                    </a>
+                {% else %}
+                    <p>This is your book.</p>
+                {% endif %}
+            {% else %}
+                <p>Please log in to buy or exchange this book.</p>
+                <a href="{% url 'login' %}">Login</a>
+            {% endif %}
+        {% else %}
+            <p>This book is currently unavailable.</p>
+        {% endif %}
+
+        <a href="{% url 'book_list' %}">Back to Books</a>
+
+    </div>
+
+    <!-- Ratings & Reviews -->
+    <div class="reviews-section">
+
+        <h3>
+            Ratings &amp; Reviews
+            {% if review_count %}
+                <span class="review-summary">
+                    {{ avg_stars }} {{ avg_rating|floatformat:1 }}
+                    ({{ review_count }} review{{ review_count|pluralize }})
+                </span>
+            {% endif %}
+        </h3>
+
+        {% if user_review %}
+            <p class="review-cta">
+                You already reviewed this book -
+                <a href="{% url 'edit_review' user_review.id %}">edit your review</a>.
+            </p>
+        {% elif can_review %}
+            <p class="review-cta">
+                You purchased this book -
+                <a href="{% url 'add_review' book.id %}" class="btn-outline">
+                    Write a Review
+                </a>
+            </p>
+        {% elif user.is_authenticated and user != book.seller %}
+            <p class="review-cta muted">
+                Only buyers who have received this book can review it.
+            </p>
+        {% endif %}
+
+        {% for review in reviews %}
+        <div class="review-card">
+
+            <div class="review-head">
+                <span class="review-stars">{{ review.star_string }}</span>
+                <strong>{{ review.user.username }}</strong>
+                <span class="review-date">{{ review.created_at|date:"d M Y" }}</span>
+            </div>
+
+            <p class="review-text">{{ review.review }}</p>
+
+            {% if user.is_authenticated and review.user == user %}
+            <div class="review-actions">
+                <a href="{% url 'edit_review' review.id %}">Edit</a>
+                <form method="post" action="{% url 'delete_review' review.id %}"
+                      onsubmit="return confirm('Delete this review?');">
+                    {% csrf_token %}
+                    <button type="submit" class="link-btn">Delete</button>
+                </form>
+            </div>
+            {% endif %}
+
+        </div>
+        {% empty %}
+            <p class="no-reviews">No reviews yet. Be the first to review!</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- Related Books (ML Recommendations) -->
+{% if related_books %}
+<section class="related-books-section">
+
+    <h2>Related Books</h2>
+    <p>You may also like these books</p>
+
+    <div class="related-books-grid">
+
+        {% for related in related_books %}
+        <div class="related-book-card">
+
+            {% if related.book_image %}
+                <img src="{{ related.book_image.url }}"
+                     alt="{{ related.title }}">
+            {% else %}
+                <div class="no-image">No Image Available</div>
+            {% endif %}
+
+            <h3>{{ related.title }}</h3>
+            <p>{{ related.author }}</p>
+           <p class="price">₹{{ related.price }}</p>
+           
+            <a href="{% url 'book_detail' related.id %}"
+               class="btn-primary">
+                View Book
+            </a>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+{% endif %}
+
+{% endblock %}

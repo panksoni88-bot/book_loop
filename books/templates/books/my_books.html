@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}My Books | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="books-page">
+
+    <div class="books-heading">
+        <h1>My Books</h1>
+        <p>Manage all the books you have listed on BookLoop.</p>
+
+        <a href="{% url 'add_book' %}">+ Add New Book</a>
+    </div>
+
+    <div class="book-grid">
+
+        {% for book in books %}
+        <div class="book-card">
+
+            {% if book.book_image %}
+                <img src="{{ book.book_image.url }}" alt="{{ book.title }}" loading="lazy">
+            {% else %}
+                <div class="no-image">No Image Available</div>
+            {% endif %}
+
+            <div class="book-info">
+                <h3>{{ book.title }}</h3>
+                <p>By {{ book.author }}</p>
+                <h4>₹{{ book.price }}</h4>
+
+                {% if book.is_available %}
+                    <p><span class="badge badge-available">Available</span></p>
+                {% else %}
+                    <p><span class="badge badge-unavailable">Unavailable</span></p>
+                {% endif %}
+
+                <a href="{% url 'book_detail' book.id %}">
+                    View Details
+                </a>
+
+                <a href="{% url 'edit_book' book.id %}">
+                    Edit Book
+                </a>
+            </div>
+
+        </div>
+
+        {% empty %}
+            <p>You have not added any books yet.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

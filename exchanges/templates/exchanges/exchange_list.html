@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Exchange Books | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="books-page">
+
+    <div class="books-heading">
+        <h1>Exchange Books</h1>
+        <p>Find a book you like and exchange it with your own book.</p>
+    </div>
+
+    <div class="book-grid">
+
+        {% for book in books %}
+
+        <div class="book-card">
+
+            {% if book.book_image %}
+                <img src="{{ book.book_image.url }}" alt="{{ book.title }}" loading="lazy">
+            {% else %}
+                <div class="no-image">No Image Available</div>
+            {% endif %}
+
+            <div class="book-info">
+
+                <h3>{{ book.title }}</h3>
+                <p>Author: {{ book.author }}</p>
+                <p>Condition: {{ book.condition }}</p>
+                <p>Owner: {{ book.seller.username }}</p>
+
+                <a href="{% url 'send_request' book.id %}">
+                    Request Exchange
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+            <p>No books are currently available for exchange.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

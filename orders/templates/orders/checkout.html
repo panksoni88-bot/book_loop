@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="form-container">
+
+    <h1>Checkout</h1>
+    <p>Review your book before placing the order.</p>
+
+    <div class="checkout-book">
+
+        {% if book.book_image %}
+            <img src="{{ book.book_image.url }}"
+                 alt="{{ book.title }}"
+                 width="150">
+        {% endif %}
+
+        <h2>{{ book.title }}</h2>
+        <p>Author: {{ book.author }}</p>
+        <h3>Price: ₹{{ book.price }}</h3>
+        <p>Seller: {{ book.seller.username }}</p>
+
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label for="delivery_address">Delivery Address</label>
+
+        <textarea
+            name="delivery_address"
+            id="delivery_address"
+            rows="4"
+            required
+            placeholder="Enter your complete delivery address"
+        ></textarea>
+
+        <button type="submit">Place Order</button>
+
+    </form>
+
+    <a href="{% url 'book_detail' book.id %}">Back to Book</a>
+
+</section>
+
+{% endblock %}

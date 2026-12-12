@@ -1,0 +1,304 @@
+/* Common section styling */
+section {
+    padding: 60px 8%;
+}
+
+.section-label,
+.hero-tagline {
+    color: #b58b50;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+h1, h2, h3 {
+    color: #183b35;
+}
+
+/* Home Hero Section */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background-color: #f7f5ef;
+    min-height: 500px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero-content h1 span,
+.about-heading h1 span,
+.contact-heading h1 span {
+    color: #b58b50;
+}
+
+.hero-description {
+    color: #666;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 500px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: #183b35;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #b58b50;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    border: 2px solid #183b35;
+    color: #183b35;
+}
+
+.btn-secondary:hover {
+    background-color: #183b35;
+    color: white;
+}
+
+/* Hero Image */
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Features Section */
+.features-section {
+    text-align: center;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.features-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    padding: 30px 20px;
+    background-color: #f7f5ef;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* About Section */
+.about-section {
+    background-color: #e9eee9;
+    text-align: center;
+}
+
+.about-section h2 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.about-section p {
+    color: #555;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 15px auto 25px;
+}
+
+/* Join Section */
+.join-section {
+    text-align: center;
+    background-color: #183b35;
+    color: white;
+}
+
+.join-section h2 {
+    color: white;
+    font-size: 32px;
+}
+
+.join-section p {
+    margin: 15px 0 25px;
+}
+
+/* About Page */
+.about-page {
+    background-color: #f7f5ef;
+}
+
+.about-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+.about-heading h1,
+.contact-heading h1 {
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.about-heading p,
+.contact-heading p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.about-content h2 {
+    margin: 25px 0 10px;
+}
+
+.about-content p,
+.about-content li {
+    color: #555;
+    line-height: 1.8;
+}
+
+/* Contact Page */
+.contact-section {
+    background-color: #f7f5ef;
+}
+
+.contact-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.contact-info,
+.contact-form {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.contact-info p {
+    color: #666;
+    margin-top: 20px;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #183b35;
+}
+
+.contact-form button {
+    padding: 13px;
+    background-color: #183b35;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background-color: #b58b50;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .features-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-heading h1,
+    .contact-heading h1 {
+        font-size: 32px;
+    }
+}

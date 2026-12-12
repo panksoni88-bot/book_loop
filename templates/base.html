@@ -1,0 +1,353 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BookLoop — Buy, sell and exchange second-hand books.">
+
+    <title>{% block title %}BookLoop{% endblock %}</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%238C4A27'/%3E%3Cpath d='M9.5 11.5C9.5 10.4 10.4 9.5 11.5 9.5H17.25V24.25H11.5C10.4 24.25 9.5 24.9 9.5 25.75V11.5Z' fill='%23FAF7F2'/%3E%3Cpath d='M26.5 11.5C26.5 10.4 25.6 9.5 24.5 9.5H18.75V24.25H24.5C25.6 24.25 26.5 24.9 26.5 25.75V11.5Z' fill='%23E8DFCE'/%3E%3Cpath d='M12.5 27.75C15.8 30 20.2 30 23.5 27.75' stroke='%23FAF7F2' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=23">
+</head>
+
+<body>
+
+    <!-- Navigation Bar: Left Links | Center Logo | Right Icon Actions -->
+    <header class="site-header">
+        <nav class="navbar navbar-centered" aria-label="Main navigation">
+
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Left Nav Links -->
+            <div class="nav-links nav-left">
+                <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+                    <span>Home</span>
+                </a>
+                <a href="{% url 'book_list' %}" class="{% if request.resolver_match.url_name == 'book_list' %}active{% endif %}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <span>Books</span>
+                </a>
+                <a href="{% url 'exchange_list' %}" class="{% if request.resolver_match.url_name == 'exchange_list' %}active{% endif %}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                    <span>Exchanges</span>
+                </a>
+            </div>
+
+            <!-- Center Brand Logo -->
+            <a href="{% url 'home' %}" class="logo nav-center-logo" aria-label="BookLoop Home">
+                <svg class="logo-mark" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="36" height="36" rx="10" fill="#8C4A27"/>
+                    <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9.25" stroke="#FAF7F2" stroke-opacity="0.22" stroke-width="1.5"/>
+                    <path d="M9.5 11.5C9.5 10.4 10.4 9.5 11.5 9.5H17.25V24.25H11.5C10.4 24.25 9.5 24.9 9.5 25.75V11.5Z" fill="#FAF7F2"/>
+                    <path d="M26.5 11.5C26.5 10.4 25.6 9.5 24.5 9.5H18.75V24.25H24.5C25.6 24.25 26.5 24.9 26.5 25.75V11.5Z" fill="#E8DFCE"/>
+                    <path d="M12.5 27.75C15.8 30 20.2 30 23.5 27.75" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M22.2 26.2L24.3 27.6L22.9 29.7" stroke="#FAF7F2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="logo-wordmark">Book<span>Loop</span></span>
+            </a>
+
+            <!-- Right Icon Actions: Search Popup, Wishlist, Profile Dropdown / Auth Popup -->
+            <div class="nav-right-actions">
+                <button type="button" class="nav-icon-btn" id="openSearchModal" title="Smart Search" aria-label="Open Smart Search" aria-haspopup="dialog">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </button>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'my_wishlist' %}" class="nav-icon-btn {% if request.resolver_match.url_name == 'my_wishlist' %}active{% endif %}" title="Wishlist" aria-label="My Wishlist">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    </a>
+
+                    <a href="{% url 'notifications' %}" class="nav-icon-btn notif-bell" title="Notifications" aria-label="Notifications">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                        {% if unread_notification_count %}
+                            <span class="notif-badge">{{ unread_notification_count }}</span>
+                        {% endif %}
+                    </a>
+
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-icon-btn nav-dropdown-toggle" title="Profile & Account" aria-label="Open profile menu" aria-haspopup="true" aria-expanded="false">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </button>
+                        <div class="nav-dropdown-menu">
+                            <div class="dropdown-user-header">
+                                <strong>{{ user.username }}</strong>
+                                <span>{{ user.email|default:"Member" }}</span>
+                            </div>
+                            <a href="{% url 'profile' %}">
+                                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <span>Profile</span>
+                            </a>
+                            <a href="{% url 'add_book' %}" class="nav-cta">
+                                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                                <span>Sell Book</span>
+                            </a>
+                            <a href="{% url 'my_books' %}">
+                                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>My Books</span>
+                            </a>
+                            <a href="{% url 'my_orders' %}">
+                                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                                <span>My Orders</span>
+                            </a>
+                            <a href="{% url 'my_exchanges' %}">
+                                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                                <span>My Exchanges</span>
+                            </a>
+                            {% if user.is_staff %}
+                                <a href="{% url 'admin_dashboard' %}">
+                                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                                    <span>Admin Dashboard</span>
+                                </a>
+                            {% endif %}
+                            <a href="{% url 'logout' %}" class="logout">
+                                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <button type="button" class="nav-icon-btn open-auth-modal" data-auth-tab="login" title="Wishlist (Sign in)" aria-label="Sign in to view Wishlist">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    </button>
+                    <button type="button" class="nav-icon-btn open-auth-modal" data-auth-tab="login" title="Login / Register" aria-label="Open Login or Register">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </button>
+                {% endif %}
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- Messages -->
+    {% if messages %}
+        <div class="messages-container">
+
+            {% for message in messages %}
+                <p class="alert alert-{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+
+        </div>
+    {% endif %}
+
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+
+    <!-- Smart Search Popup Modal -->
+    <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle" hidden>
+        <div class="modal-dialog modal-search">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </span>
+                    <div>
+                        <h2 id="searchModalTitle">Smart Book Search</h2>
+                        <p>Search by title, topic, vibe, or description using TF-IDF similarity.</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="searchModal" aria-label="Close search popup">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+
+            <form id="smartSearchPopupForm" action="{% url 'smart_book_search' %}" method="GET" class="smart-popup-form">
+                <div class="smart-input-wrap">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="smartSearchInput" name="q" placeholder="Try: 'python algorithms', 'classic mystery', 'self improvement'..." autocomplete="off">
+                    <button type="submit" class="btn-primary">Search</button>
+                </div>
+            </form>
+
+            <div id="smartSearchResults" class="smart-popup-results">
+                <p class="smart-popup-hint">Type a query and press Enter or click Search to find matching books.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Login / Register Auth Popup Modal -->
+    {% if not user.is_authenticated %}
+    <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+        <div class="modal-dialog modal-auth">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </span>
+                    <div>
+                        <h2 id="authModalTitle">Welcome to BookLoop</h2>
+                        <p>Sign in or create an account to buy, sell, and swap books.</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Close authentication popup">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Segmented Toggle -->
+            <div class="auth-toggle" role="tablist" aria-label="Authentication mode">
+                <button type="button" class="auth-tab active" data-auth-panel="loginPanel" role="tab" aria-selected="true">Login</button>
+                <button type="button" class="auth-tab" data-auth-panel="registerPanel" role="tab" aria-selected="false">Register</button>
+            </div>
+
+            <!-- Login Panel -->
+            <div id="loginPanel" class="auth-panel active">
+                <form method="POST" action="{% url 'login' %}" class="auth-modal-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="modal-login-username">Username</label>
+                        <input type="text" id="modal-login-username" name="username" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-login-password">Password</label>
+                        <input type="password" id="modal-login-password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Login to BookLoop</button>
+                </form>
+            </div>
+
+            <!-- Register Panel with Realtime Password Checklist -->
+            <div id="registerPanel" class="auth-panel" hidden>
+                <form method="POST" action="{% url 'register' %}" class="auth-modal-form" data-pw-checklist-form>
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="modal-reg-username">Username</label>
+                        <input type="text" id="modal-reg-username" name="username" data-pw-username placeholder="Choose a username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-reg-email">Email Address</label>
+                        <input type="email" id="modal-reg-email" name="email" data-pw-email placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-reg-pw1">Password</label>
+                        <input type="password" id="modal-reg-pw1" name="password1" data-pw-input placeholder="Create a strong password" required>
+                    </div>
+
+                    <!-- Realtime Password Checklist -->
+                    <ul class="pw-checklist" aria-live="polite">
+                        <li data-rule="personal">
+                            <svg class="pw-rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                            <span>Your password can’t be too similar to your other personal information.</span>
+                        </li>
+                        <li data-rule="length">
+                            <svg class="pw-rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                            <span>Your password must contain at least 8 characters.</span>
+                        </li>
+                        <li data-rule="common">
+                            <svg class="pw-rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                            <span>Your password can’t be a commonly used password.</span>
+                        </li>
+                        <li data-rule="numeric">
+                            <svg class="pw-rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                            <span>Your password can’t be entirely numeric.</span>
+                        </li>
+                    </ul>
+
+                    <div class="form-group">
+                        <label for="modal-reg-pw2">Confirm Password</label>
+                        <input type="password" id="modal-reg-pw2" name="password2" data-pw-confirm placeholder="Re-enter your password" required>
+                        <span class="pw-match-hint" data-pw-match></span>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="{% url 'home' %}" class="logo footer-logo" aria-label="BookLoop Home">
+                    <svg class="logo-mark" width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="36" height="36" rx="10" fill="#8C4A27"/>
+                        <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9.25" stroke="#FAF7F2" stroke-opacity="0.22" stroke-width="1.5"/>
+                        <path d="M9.5 11.5C9.5 10.4 10.4 9.5 11.5 9.5H17.25V24.25H11.5C10.4 24.25 9.5 24.9 9.5 25.75V11.5Z" fill="#FAF7F2"/>
+                        <path d="M26.5 11.5C26.5 10.4 25.6 9.5 24.5 9.5H18.75V24.25H24.5C25.6 24.25 26.5 24.9 26.5 25.75V11.5Z" fill="#E8DFCE"/>
+                        <path d="M12.5 27.75C15.8 30 20.2 30 23.5 27.75" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M22.2 26.2L24.3 27.6L22.9 29.7" stroke="#FAF7F2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="logo-wordmark">Book<span>Loop</span></span>
+                </a>
+                <p class="footer-tagline">
+                    Give pre-loved books a second life. Buy affordably, sell effortlessly, and swap with readers near you.
+                </p>
+                <div class="footer-pill">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                    <span>Sustainable Community Reading</span>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="{% url 'book_list' %}">Browse Books</a></li>
+                    <li><a href="{% url 'smart_book_search' %}">Smart Search</a></li>
+                    <li><a href="{% url 'exchange_list' %}">Book Exchange</a></li>
+                    <li><a href="{% url 'sustainability' %}">Sustainability Impact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Account</h4>
+                <ul>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'add_book' %}">Sell a Book</a></li>
+                        <li><a href="{% url 'my_books' %}">My Books</a></li>
+                        <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+                        <li><a href="{% url 'my_exchanges' %}">My Exchanges</a></li>
+                        <li><a href="{% url 'my_wishlist' %}">My Wishlist</a></li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}" class="open-auth-modal" data-auth-tab="login">Login</a></li>
+                        <li><a href="{% url 'register' %}" class="open-auth-modal" data-auth-tab="register">Create Account</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="{% url 'about' %}">About BookLoop</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'notifications' %}">Notifications</a></li>
+                        <li><a href="{% url 'profile' %}">Profile Settings</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 BookLoop. Give Books a Second Life.</p>
+            <p>Crafted by Tanisha Narnaware &amp; Anshu Malviya.</p>
+        </div>
+    </footer>
+
+
+    <script src="{% static 'js/script.js' %}?v=9"></script>
+
+</body>
+</html>

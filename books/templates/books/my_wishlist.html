@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}My Wishlist | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="books-page">
+
+    <div class="books-heading">
+        <h1>My Wishlist</h1>
+        <p>Books you've saved for later. Only you can see this list.</p>
+        <a href="{% url 'book_list' %}">Browse More Books</a>
+    </div>
+
+    <div class="book-grid">
+
+        {% for item in items %}
+        {% with book=item.book %}
+        <div class="book-card">
+
+            {% if book.book_image %}
+                <img src="{{ book.book_image.url }}" alt="{{ book.title }}" loading="lazy">
+            {% else %}
+                <div class="no-image">No Image Available</div>
+            {% endif %}
+
+            {% if not book.is_available %}
+                <span class="wishlist-unavailable-badge">Unavailable</span>
+            {% endif %}
+
+            <div class="book-info">
+                <h3>{{ book.title }}</h3>
+                <p>By {{ book.author }}</p>
+                <p>{{ book.condition }}</p>
+                <h4>₹{{ book.price }}</h4>
+
+                {% if book.is_available %}
+                    <a href="{% url 'book_detail' book.id %}">View Details</a>
+                {% else %}
+                    <span class="badge badge-unavailable">Unavailable</span>
+                {% endif %}
+
+                <form method="post" action="{% url 'toggle_wishlist' book.id %}"
+                      class="wishlist-remove-form">
+                    {% csrf_token %}
+                    <button type="submit" class="wishlist-btn active">
+                        Remove from Wishlist
+                    </button>
+                </form>
+            </div>
+
+        </div>
+        {% endwith %}
+
+        {% empty %}
+            <p class="no-books">Your wishlist is empty. Tap the heart icon on any book to save it here.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

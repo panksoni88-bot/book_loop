@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="admin-dash-shell">
+
+    <!-- Top Header -->
+    <div class="admin-dash-header">
+        <div>
+            <h1>Admin Command Center</h1>
+            <p>Marketplace health, order fulfillment, exchange activity, and community growth.</p>
+        </div>
+        <div class="admin-dash-actions">
+            <a href="/admin/" class="btn-primary btn-icon">
+                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Manage in Django Admin</span>
+            </a>
+            <a href="{% url 'sustainability' %}" class="btn-outline btn-icon">
+                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                <span>Impact Report</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Primary KPI Strip -->
+    <div class="admin-kpi-grid">
+        <div class="admin-kpi-card admin-kpi-card--featured">
+            <div class="admin-kpi-top">
+                <span class="admin-kpi-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+                <span class="admin-kpi-tag">Completed Deals</span>
+            </div>
+            <strong class="admin-kpi-num">{{ stats.completed_transactions }}</strong>
+            <span class="admin-kpi-sub">{{ stats.completed_orders }} orders + {{ stats.completed_exchanges }} exchanges</span>
+        </div>
+
+        <div class="admin-kpi-card">
+            <div class="admin-kpi-top">
+                <span class="admin-kpi-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span class="admin-kpi-tag">Community</span>
+            </div>
+            <strong class="admin-kpi-num">{{ stats.total_users }}</strong>
+            <span class="admin-kpi-sub">Registered readers &amp; sellers</span>
+        </div>
+
+        <div class="admin-kpi-card">
+            <div class="admin-kpi-top">
+                <span class="admin-kpi-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </span>
+                <span class="admin-kpi-tag">Catalog</span>
+            </div>
+            <strong class="admin-kpi-num">{{ stats.available_books }} <small>/ {{ stats.total_books }}</small></strong>
+            <span class="admin-kpi-sub">Available listings right now</span>
+        </div>
+
+        <div class="admin-kpi-card">
+            <div class="admin-kpi-top">
+                <span class="admin-kpi-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <span class="admin-kpi-tag">Active Pipeline</span>
+            </div>
+            <strong class="admin-kpi-num">{{ stats.pending_orders|add:stats.pending_exchanges }}</strong>
+            <span class="admin-kpi-sub">{{ stats.pending_orders }} pending orders · {{ stats.pending_exchanges }} pending swaps</span>
+        </div>
+    </div>
+
+    <!-- Pipeline Breakdown -->
+    <div class="admin-breakdown-grid">
+        <div class="admin-panel">
+            <div class="admin-panel-head">
+                <h2>
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    Catalog Inventory
+                </h2>
+                <a href="/admin/books/book/" class="admin-panel-link">Manage</a>
+            </div>
+            <div class="admin-metric-list">
+                <div class="admin-metric-row"><span>Total Listed Books</span><strong>{{ stats.total_books }}</strong></div>
+                <div class="admin-metric-row"><span>Available for Sale/Swap</span><strong>{{ stats.available_books }}</strong></div>
+                <div class="admin-metric-row"><span>Sold / Unavailable</span><strong>{{ stats.unavailable_books }}</strong></div>
+            </div>
+        </div>
+
+        <div class="admin-panel">
+            <div class="admin-panel-head">
+                <h2>
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                    Order Fulfillment
+                </h2>
+                <a href="/admin/orders/order/" class="admin-panel-link">Manage</a>
+            </div>
+            <div class="admin-metric-list">
+                <div class="admin-metric-row"><span>Total Orders</span><strong>{{ stats.total_orders }}</strong></div>
+                <div class="admin-metric-row"><span>Pending Orders</span><strong>{{ stats.pending_orders }}</strong></div>
+                <div class="admin-metric-row"><span>Delivered / Completed</span><strong>{{ stats.completed_orders }}</strong></div>
+            </div>
+        </div>
+
+        <div class="admin-panel">
+            <div class="admin-panel-head">
+                <h2>
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                    Exchange Pipeline
+                </h2>
+                <a href="/admin/exchanges/exchangerequest/" class="admin-panel-link">Manage</a>
+            </div>
+            <div class="admin-metric-list">
+                <div class="admin-metric-row"><span>Total Requests</span><strong>{{ stats.total_exchanges }}</strong></div>
+                <div class="admin-metric-row"><span>Pending / Accepted</span><strong>{{ stats.pending_exchanges }} / {{ stats.accepted_exchanges }}</strong></div>
+                <div class="admin-metric-row"><span>Completed / Rejected</span><strong>{{ stats.completed_exchanges }} / {{ stats.rejected_exchanges }}</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Tables -->
+    <div class="admin-activity-grid">
+        <div class="admin-panel">
+            <div class="admin-panel-head">
+                <h2>Recent Users</h2>
+                <a href="/admin/auth/user/" class="admin-panel-link">All Users</a>
+            </div>
+            <table class="dash-table">
+                <thead>
+                    <tr><th>User</th><th>Joined</th></tr>
+                </thead>
+                <tbody>
+                    {% for u in recent_users %}
+                    <tr>
+                        <td><strong>{{ u.username }}</strong></td>
+                        <td>{{ u.date_joined|date:"d M Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="2">No users yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="admin-panel">
+            <div class="admin-panel-head">
+                <h2>Recent Orders</h2>
+                <a href="/admin/orders/order/" class="admin-panel-link">All Orders</a>
+            </div>
+            <table class="dash-table">
+                <thead>
+                    <tr><th>Order</th><th>Book</th><th>Buyer</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for o in recent_orders %}
+                    <tr>
+                        <td>#{{ o.id }}</td>
+                        <td>{{ o.book.title|truncatewords:4 }}</td>
+                        <td>{{ o.buyer.username }}</td>
+                        <td><span class="badge badge-{{ o.status|lower }}">{{ o.status }}</span></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4">No orders yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="admin-panel">
+            <div class="admin-panel-head">
+                <h2>Recent Exchanges</h2>
+                <a href="/admin/exchanges/exchangerequest/" class="admin-panel-link">All Exchanges</a>
+            </div>
+            <table class="dash-table">
+                <thead>
+                    <tr><th>#</th><th>Book</th><th>Requester</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for e in recent_exchanges %}
+                    <tr>
+                        <td>#{{ e.id }}</td>
+                        <td>{{ e.requested_book.title|truncatewords:4 }}</td>
+                        <td>{{ e.requester.username }}</td>
+                        <td><span class="badge badge-{{ e.status|lower }}">{{ e.status }}</span></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4">No exchange requests yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

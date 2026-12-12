@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Smart Book Search</h2>
+
+    <form method="GET">
+        <input type="text" name="q"
+               placeholder="Search books..."
+               value="{{ query }}">
+
+        <button type="submit">Search</button>
+    </form>
+
+    {% if query %}
+        <h3>Results for "{{ query }}"</h3>
+
+        {% if results %}
+            {% for book in results %}
+                <div class="card mt-3 p-3">
+                    <h4>{{ book.title }}</h4>
+                    <p>Author: {{ book.author }}</p>
+                    <p>Category: {{ book.category }}</p>
+                    <p>Price: ₹{{ book.price }}</p>
+
+                    <a href="{% url 'book_detail' book.id %}">
+                        View Book
+                    </a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No related books found.</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

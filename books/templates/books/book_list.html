@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Explore Books | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="catalog-shell">
+
+    <div class="catalog-header">
+        <div>
+            <h1>Explore Books</h1>
+            <p>Browse pre-loved books by category, author, condition, and budget.</p>
+        </div>
+        {% if user.is_authenticated %}
+            <a href="{% url 'add_book' %}" class="btn-primary btn-icon">
+                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                <span>Sell a Book</span>
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="catalog-layout">
+
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar" aria-label="Book filters">
+            <div class="filter-sidebar-header">
+                <h2>
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                    <span>Filters</span>
+                </h2>
+                <a href="{% url 'book_list' %}" class="filter-reset-link">Reset all</a>
+            </div>
+
+            <form method="GET">
+                <div class="filter-group">
+                    <label for="filter-search">Keyword</label>
+                    <input type="text" id="filter-search" name="search"
+                           placeholder="Title or author..."
+                           value="{{ search }}">
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-category">Category</label>
+                    <select id="filter-category" name="category">
+                        <option value="">All Categories</option>
+                        {% for c in categories %}
+                            <option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-author">Author</label>
+                    <select id="filter-author" name="author">
+                        <option value="">All Authors</option>
+                        {% for a in authors %}
+                            <option value="{{ a }}" {% if a == author %}selected{% endif %}>{{ a }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-condition">Condition</label>
+                    <select id="filter-condition" name="condition">
+                        <option value="">Any Condition</option>
+                        {% for value, label in conditions %}
+                            <option value="{{ value }}" {% if value == condition %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Price Range (₹)</label>
+                    <div class="filter-price-row">
+                        <input type="number" name="min_price" min="0" step="0.01"
+                               placeholder="Min" value="{{ min_price }}">
+                        <input type="number" name="max_price" min="0" step="0.01"
+                               placeholder="Max" value="{{ max_price }}">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-sort">Sort By</label>
+                    <select id="filter-sort" name="sort">
+                        <option value="">Newest First</option>
+                        <option value="price_low" {% if sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                        <option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">Apply Filters</button>
+            </form>
+        </aside>
+
+        <!-- Results Column -->
+        <div class="catalog-main">
+
+            <div class="catalog-toolbar">
+                <p class="results-meta" style="margin:0;">
+                    <strong>{{ result_count }}</strong> book{{ result_count|pluralize }} available
+                </p>
+
+                {% if applied_filters %}
+                    <div class="filter-chips">
+                        {% for f in applied_filters %}
+                            <span class="filter-chip">{{ f }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="book-grid">
+                {% for book in books %}
+                <div class="book-card"
+                     data-title="{{ book.title|lower }}"
+                     data-author="{{ book.author|lower }}"
+                     data-category="{{ book.category|lower }}">
+
+                    {% if book.book_image %}
+                        <img src="{{ book.book_image.url }}" alt="{{ book.title }}" loading="lazy">
+                    {% else %}
+                        <div class="no-image">No Image Available</div>
+                    {% endif %}
+
+                    {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'toggle_wishlist' book.id %}" class="wishlist-form">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="wishlist-btn {% if book.id in wishlisted_ids %}active{% endif %}"
+                                title="{% if book.id in wishlisted_ids %}Remove from wishlist{% else %}Add to wishlist{% endif %}"
+                                aria-label="{% if book.id in wishlisted_ids %}Remove from wishlist{% else %}Add to wishlist{% endif %}">
+                            {% if book.id in wishlisted_ids %}
+                                <svg class="inline-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                            {% else %}
+                                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                            {% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+
+                    <div class="book-info">
+                        <h3>{{ book.title }}</h3>
+                        <p>By {{ book.author }}</p>
+                        <p>{{ book.category }} · {{ book.condition }}</p>
+                        <h4>₹{{ book.price }}</h4>
+
+                        <a href="{% url 'book_detail' book.id %}">View Details</a>
+                    </div>
+                </div>
+                {% empty %}
+                    <p class="no-books">No books matched your filters. Try clearing a filter or using Smart Search.</p>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

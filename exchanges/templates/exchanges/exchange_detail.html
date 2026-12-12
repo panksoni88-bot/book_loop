@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Exchange Details | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="form-container">
+
+    <h1>Exchange Details</h1>
+
+    <p><strong>Request ID:</strong> #{{ exchange.id }}</p>
+
+    <hr>
+
+    <h3>Requested Book</h3>
+    <p>{{ exchange.requested_book.title }}</p>
+    <p>Owner: {{ exchange.receiver.username }}</p>
+
+    <hr>
+
+    <h3>Offered Book</h3>
+    <p>{{ exchange.offered_book.title }}</p>
+    <p>Offered by: {{ exchange.requester.username }}</p>
+
+    <hr>
+
+    <h3>Message</h3>
+    <p>{{ exchange.message|default:"No message provided." }}</p>
+
+    <hr>
+
+    <p><strong>Status:</strong> <span class="badge badge-{{ exchange.status|lower }}">{{ exchange.status }}</span></p>
+
+    <p>
+        <strong>Request Date:</strong>
+        {{ exchange.created_at|date:"d M Y, h:i A" }}
+    </p>
+
+    <!-- Receiver can accept or reject a pending request -->
+    {% if request.user == exchange.receiver and exchange.status == 'Pending' %}
+    <div class="exchange-actions">
+        <form method="post" action="{% url 'respond_exchange' exchange.id 'accept' %}">
+            {% csrf_token %}
+            <button type="submit">Accept Exchange</button>
+        </form>
+        <form method="post" action="{% url 'respond_exchange' exchange.id 'reject' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-outline">Reject</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <!-- Confirmation progress for accepted exchanges -->
+    {% if exchange.status == 'Accepted' or exchange.status == 'Completed' %}
+    <hr>
+    <h3>Completion Confirmation</h3>
+    <ul class="confirm-list">
+        <li class="{% if exchange.requester_confirmed %}confirmed{% endif %}">
+            {{ exchange.requester.username }} (requester):
+            {% if exchange.requester_confirmed %}
+                <span class="status-confirmed">Confirmed
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+            {% else %}Not confirmed{% endif %}
+        </li>
+        <li class="{% if exchange.receiver_confirmed %}confirmed{% endif %}">
+            {{ exchange.receiver.username }} (book owner):
+            {% if exchange.receiver_confirmed %}
+                <span class="status-confirmed">Confirmed
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+            {% else %}Not confirmed{% endif %}
+        </li>
+    </ul>
+
+    {% if exchange.status == 'Accepted' %}
+        {% if request.user == exchange.requester and not exchange.requester_confirmed %}
+        <form method="post" action="{% url 'confirm_exchange' exchange.id %}">
+            {% csrf_token %}
+            <button type="submit">I Have Completed This Exchange</button>
+        </form>
+        {% elif request.user == exchange.receiver and not exchange.receiver_confirmed %}
+        <form method="post" action="{% url 'confirm_exchange' exchange.id %}">
+            {% csrf_token %}
+            <button type="submit">I Have Completed This Exchange</button>
+        </form>
+        {% else %}
+        <p class="confirm-waiting">Waiting for the other user to confirm completion.</p>
+        {% endif %}
+    {% endif %}
+    {% endif %}
+
+    <a href="{% url 'my_exchanges' %}">Back to My Exchanges</a>
+
+</section>
+
+{% endblock %}

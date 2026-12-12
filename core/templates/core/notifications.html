@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="notifications-page">
+
+    <div class="books-heading">
+        <h1>Notifications</h1>
+        <p>Orders, exchanges, messages and status updates.</p>
+
+        {% if notifications %}
+        <form method="post" action="{% url 'mark_all_read' %}" class="mark-all-form">
+            {% csrf_token %}
+            <button type="submit" class="btn-outline">Mark All as Read</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <div class="notif-list">
+
+        {% for n in notifications %}
+        <a href="{% url 'open_notification' n.id %}"
+           class="notif-item {% if not n.is_read %}unread{% endif %}">
+            <span class="notif-dot"></span>
+            <span class="notif-text">{{ n.message }}</span>
+            <span class="notif-time">{{ n.created_at|date:"d M Y, h:i A" }}</span>
+        </a>
+        {% empty %}
+            <p class="no-notifications">No notifications yet.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

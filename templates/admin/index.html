@@ -1,0 +1,109 @@
+{% extends "admin/base_site.html" %}
+{% load i18n log %}
+
+{% block coltype %}colMS{% endblock %}
+{% block bodyclass %}{{ block.super }} dashboard bl-admin-index{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+
+{% block content %}
+<div id="content-main" class="bl-admin-workspace">
+
+    <!-- Welcome Banner -->
+    <div class="bl-admin-hero">
+        <div>
+            <h1>Store &amp; Community Management</h1>
+            <p>Manage books, user accounts, orders, peer-to-peer exchanges, and notifications from one place.</p>
+        </div>
+        <div class="bl-admin-hero-actions">
+            <a href="{% url 'admin_dashboard' %}" class="bl-btn-primary">Open Analytics Dashboard</a>
+            <a href="{% url 'book_list' %}" class="bl-btn-outline">Browse Catalog</a>
+        </div>
+    </div>
+
+    <div class="bl-admin-columns">
+        <!-- App Cards Grid -->
+        <div class="bl-apps-grid">
+            {% if app_list %}
+                {% for app in app_list %}
+                <div class="bl-app-card app-{{ app.app_label }}">
+                    <div class="bl-app-card-head">
+                        <h2>
+                            <a href="{{ app.app_url }}" title="{% blocktranslate with name=app.name %}Models in the {{ name }} application{% endblocktranslate %}">
+                                {{ app.name }}
+                            </a>
+                        </h2>
+                        <span class="bl-app-count">{{ app.models|length }}</span>
+                    </div>
+
+                    <div class="bl-model-list">
+                        {% for model in app.models %}
+                        <div class="bl-model-row">
+                            <div class="bl-model-name">
+                                {% if model.admin_url %}
+                                    <a href="{{ model.admin_url }}">{{ model.name }}</a>
+                                {% else %}
+                                    <span>{{ model.name }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="bl-model-actions">
+                                {% if model.add_url %}
+                                    <a href="{{ model.add_url }}" class="bl-pill-add">+ Add</a>
+                                {% endif %}
+                                {% if model.admin_url %}
+                                    <a href="{{ model.admin_url }}" class="bl-pill-manage">
+                                        {% if model.view_only %}View{% else %}Manage{% endif %}
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>{% translate "You don’t have permission to view or edit anything." %}</p>
+            {% endif %}
+        </div>
+
+        <!-- Recent Actions Sidebar -->
+        <aside class="bl-recent-panel" aria-label="Recent admin actions">
+            <div class="bl-recent-head">
+                <h2>{% translate 'Recent actions' %}</h2>
+                <span>{% translate 'My actions' %}</span>
+            </div>
+
+            {% get_admin_log 10 as admin_log for_user user %}
+            {% if not admin_log %}
+                <p class="bl-recent-empty">{% translate 'None available' %}</p>
+            {% else %}
+                <ul class="bl-recent-list">
+                {% for entry in admin_log %}
+                    <li class="bl-recent-item">
+                        <span class="bl-recent-dot {% if entry.is_addition %}is-add{% elif entry.is_change %}is-edit{% elif entry.is_deletion %}is-del{% endif %}"></span>
+                        <div class="bl-recent-body">
+                            {% if entry.is_deletion or not entry.get_admin_url %}
+                                <strong>{{ entry.object_repr }}</strong>
+                            {% else %}
+                                <a href="{{ entry.get_admin_url }}"><strong>{{ entry.object_repr }}</strong></a>
+                            {% endif %}
+                            <small>
+                                {% if entry.content_type %}
+                                    {{ entry.content_type.name|capfirst }}
+                                {% else %}
+                                    {% translate 'Unknown content' %}
+                                {% endif %}
+                                ·
+                                {% if entry.is_addition %}Added{% elif entry.is_change %}Updated{% elif entry.is_deletion %}Deleted{% endif %}
+                            </small>
+                        </div>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        </aside>
+    </div>
+
+</div>
+{% endblock %}
+

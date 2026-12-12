@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="profile-shell">
+
+    <!-- Profile Hero Header -->
+    <div class="profile-hero-card">
+        <div class="profile-identity">
+            {% if profile.profile_image %}
+                <img src="{{ profile.profile_image.url }}"
+                     alt="{{ request.user.username }}"
+                     class="profile-avatar">
+            {% else %}
+                <div class="profile-avatar-fallback" aria-hidden="true">
+                    {{ request.user.username|slice:":1"|upper }}
+                </div>
+            {% endif %}
+
+            <div>
+                <h1>{{ request.user.username }}</h1>
+                <p class="profile-meta">
+                    Member since {{ request.user.date_joined|date:"F Y" }}
+                    {% if request.user.email %} · {{ request.user.email }}{% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{% url 'add_book' %}" class="btn-primary btn-icon">
+                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                <span>Sell a Book</span>
+            </a>
+            <a href="{% url 'edit_profile' %}" class="btn-outline btn-icon">
+                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>Edit Profile</span>
+            </a>
+            <a href="{% url 'logout' %}" class="btn-outline btn-icon">
+                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Activity Summary -->
+    <div class="profile-stats-grid">
+        <a href="{% url 'my_books' %}" class="profile-stat-card">
+            <span class="profile-stat-num">{{ stats.books_count }}</span>
+            <span class="profile-stat-label">Listed Books</span>
+        </a>
+        <a href="{% url 'my_orders' %}" class="profile-stat-card">
+            <span class="profile-stat-num">{{ stats.orders_count }}</span>
+            <span class="profile-stat-label">Orders</span>
+        </a>
+        <a href="{% url 'my_exchanges' %}" class="profile-stat-card">
+            <span class="profile-stat-num">{{ stats.exchanges_count }}</span>
+            <span class="profile-stat-label">Exchanges</span>
+        </a>
+        <a href="{% url 'my_wishlist' %}" class="profile-stat-card">
+            <span class="profile-stat-num">{{ stats.wishlist_count }}</span>
+            <span class="profile-stat-label">Wishlist Saved</span>
+        </a>
+    </div>
+
+    <!-- Account Details & Quick Actions -->
+    <div class="profile-details-grid">
+        <div class="profile-panel">
+            <h2>Account Information</h2>
+            <div class="profile-info-list">
+                <div class="profile-info-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <div>
+                        <small>Email Address</small>
+                        <strong>{{ request.user.email|default:"Not added" }}</strong>
+                    </div>
+                </div>
+                <div class="profile-info-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <div>
+                        <small>Phone Number</small>
+                        <strong>{{ profile.phone|default:"Not added" }}</strong>
+                    </div>
+                </div>
+                <div class="profile-info-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <div>
+                        <small>Delivery Address</small>
+                        <strong>{{ profile.address|default:"Not added" }}</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-panel">
+            <h2>Quick Navigation</h2>
+            <div class="profile-quick-links">
+                <a href="{% url 'my_books' %}" class="profile-quick-link">
+                    <span>
+                        <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        My Books
+                    </span>
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+                <a href="{% url 'my_orders' %}" class="profile-quick-link">
+                    <span>
+                        <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                        My Orders
+                    </span>
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+                <a href="{% url 'my_exchanges' %}" class="profile-quick-link">
+                    <span>
+                        <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                        My Exchanges
+                    </span>
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+                <a href="{% url 'my_wishlist' %}" class="profile-quick-link">
+                    <span>
+                        <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        My Wishlist
+                    </span>
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+                <a href="{% url 'notifications' %}" class="profile-quick-link">
+                    <span>
+                        <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                        Notifications
+                    </span>
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

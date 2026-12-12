@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Details | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="form-container order-detail-page">
+
+    <h1>Order Details</h1>
+
+    <h2>Order #{{ order.id }}</h2>
+
+    <!-- Current status badge -->
+    <p>
+        <strong>Order Status:</strong>
+        <span class="badge badge-{{ order.status|lower }}">{{ order.status }}</span>
+    </p>
+
+    <!-- Visual tracking timeline -->
+    <div class="tracking-timeline">
+        {% for step in tracking_steps %}
+        <div class="track-step {{ step.state }}">
+            <span class="track-dot"></span>
+            <span class="track-label">{{ step.label }}</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if order.status == 'Cancelled' %}
+        <p class="order-cancelled-note">
+            This order was cancelled.
+        </p>
+    {% endif %}
+
+    <hr>
+
+    <h3>Book Information</h3>
+
+    <p><strong>Book:</strong> {{ order.book.title }}</p>
+    <p><strong>Author:</strong> {{ order.book.author }}</p>
+    <p><strong>Price:</strong> ₹{{ order.total_price }}</p>
+
+    <hr>
+
+    <h3>Buyer Information</h3>
+
+    <p><strong>Buyer:</strong> {{ order.buyer.username }}</p>
+
+    <hr>
+
+    <h3>Seller Information</h3>
+
+    <p><strong>Seller:</strong> {{ order.seller.username }}</p>
+
+    <hr>
+
+    <h3>Delivery Information</h3>
+
+    <p>{{ order.delivery_address }}</p>
+
+    <hr>
+
+    <p>
+        <strong>Order Date:</strong>
+        {{ order.order_date|date:"d M Y, h:i A" }}
+    </p>
+
+    <!-- Seller-only status update -->
+    {% if is_seller and next_statuses %}
+    <div class="status-update">
+        <h3>Update Order Status</h3>
+        <p class="status-update-hint">
+            Move the order to its next stage. Steps cannot be skipped.
+        </p>
+        <form method="post" action="{% url 'update_order_status' order.id %}">
+            {% csrf_token %}
+            <select name="status" required>
+                {% for s in next_statuses %}
+                    <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Update Status</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <a href="{% url 'my_orders' %}">Back to My Orders</a>
+
+</section>
+
+{% endblock %}

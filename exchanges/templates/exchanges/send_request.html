@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Send Exchange Request | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="form-container">
+
+    <h1>Request Book Exchange</h1>
+
+    <div class="requested-book">
+        <h3>Book You Want</h3>
+        <p><strong>Title:</strong> {{ book.title }}</p>
+        <p><strong>Author:</strong> {{ book.author }}</p>
+        <p><strong>Owner:</strong> {{ book.seller.username }}</p>
+    </div>
+
+    <hr>
+
+    <h3>Select Your Book to Offer</h3>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Send Request</button>
+
+    </form>
+
+    <a href="{% url 'exchange_list' %}">Back to Exchange Books</a>
+
+</section>
+
+{% endblock %}

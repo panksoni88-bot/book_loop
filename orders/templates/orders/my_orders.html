@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders | BookLoop{% endblock %}
+
+{% block content %}
+
+<section class="books-page">
+
+    <div class="books-heading">
+        <h1>My Orders</h1>
+        <p>View your purchases and orders received from buyers.</p>
+    </div>
+
+    <div class="book-grid">
+
+        {% for order in orders %}
+
+        <div class="book-card">
+
+            {% if order.book.book_image %}
+                <img src="{{ order.book.book_image.url }}"
+                     alt="{{ order.book.title }}"
+                     loading="lazy">
+            {% else %}
+                <div class="no-image">No Image Available</div>
+            {% endif %}
+
+            <div class="book-info">
+
+                <h3>{{ order.book.title }}</h3>
+
+                <p>Order ID: #{{ order.id }}</p>
+                <p>Buyer: {{ order.buyer.username }}</p>
+                <p>Seller: {{ order.seller.username }}</p>
+
+                <h4>₹{{ order.total_price }}</h4>
+
+                <p><span class="badge badge-{{ order.status|lower }}">{{ order.status }}</span></p>
+
+                <a href="{% url 'order_detail' order.id %}">
+                    View Order Details
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+            <p>You have no orders yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
